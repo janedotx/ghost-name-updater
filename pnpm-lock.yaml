@@ -10,6 +10,12 @@ dependencies:
     version: 1.14.0
 
 devDependencies:
+  '@types/node':
+    specifier: ^24.9.2
+    version: 24.9.2
+  '@types/tryghost__admin-api':
+    specifier: ^0.0.1
+    version: 0.0.1
   typescript:
     specifier: ^5.9.3
     version: 5.9.3
@@ -25,6 +31,18 @@ packages:
     transitivePeerDependencies:
       - debug
     dev: false
+
+  /@types/node@24.9.2:
+    resolution: {integrity: sha512-uWN8YqxXxqFMX2RqGOrumsKeti4LlmIMIyV0lgut4jx7KQBcBiW6vkDtIBvHnHIquwNfJhk8v2OtmO8zXWHfPA==}
+    dependencies:
+      undici-types: 7.16.0
+    dev: true
+
+  /@types/tryghost__admin-api@0.0.1:
+    resolution: {integrity: sha512-bCR5LrCa25sOH3CAtqOFhtDHQeyDz/1KzmLI4ySAx/3TiOB5EKRs7uydBJOoxAt+9Ap3YXqgKyRLwgGaNktFrQ==}
+    dependencies:
+      '@types/node': 24.9.2
+    dev: true
 
   /asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
@@ -277,4 +295,8 @@ packages:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
     engines: {node: '>=14.17'}
     hasBin: true
+    dev: true
+
+  /undici-types@7.16.0:
+    resolution: {integrity: sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==}
     dev: true

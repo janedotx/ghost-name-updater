@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "description": "Facilitate name changing for Ghost publications",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -12,6 +13,8 @@
     "@tryghost/admin-api": "^1.14.0"
   },
   "devDependencies": {
+    "@types/node": "^24.9.2",
+    "@types/tryghost__admin-api": "^0.0.1",
     "typescript": "^5.9.3"
   }
 }
