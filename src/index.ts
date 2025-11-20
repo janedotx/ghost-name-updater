@@ -1,13 +1,10 @@
 import GhostAdminAPI from '@tryghost/admin-api'
+import * as z from 'zod'
 
 const UPDATED = "updated_at"
 const ADMIN_API_KEY = '6907de67093f59ea31ce4aba:2294adc35e48bccf06b3c7fb4889aad47ce5a3f16ea3d4bcc22e887690015c35'
-
-const api = new GhostAdminAPI({
-  url: 'http://localhost:2368',
-  key: ADMIN_API_KEY,
-  version: "v6.0",
-});
+const URL = 'http://localhost:2368'
+const VERSION = "v6.0"
 
 // const result = await api.posts.edit({
 //   id: '6907f0ac093f59ea31cee716',
@@ -18,11 +15,6 @@ const api = new GhostAdminAPI({
 
 // console.log(result)
 
-const result = await api.posts.browse({
-  limit: 1,
-})
-
-console.log(result)
 
 /*
 // page 1
@@ -43,11 +35,37 @@ const result2 = await api.posts.browse({
 
 
 import express from 'express'
+import { ReplaceRequestSchema } from './types.js'
 const app = express()
 const port = 3000
 
 app.get('/', (req, res) => {
-  res.send('Hello World!')
+  res.send('Welcome to the Ghost name replacer!')
+})
+
+/* Keeping the URL simple since I'm not sure if this will be
+   used to replace strings in posts or to update a Ghost site's
+   name in general
+*/
+app.put('/replace', express.json(), (req, res) => {
+  const { admin_api_key, new_name } = req.body
+
+  const parsed = ReplaceRequestSchema.safeParse(req.body)
+  if (!parsed.success) {
+    console.log(parsed.error)
+    res.send(parsed.error)
+  } else {
+    res.send('success')
+  }
+
+  /*
+  const GHOST_API = new GhostAdminAPI({
+    url: URL,
+    key: ADMIN_API_KEY,
+    version: VERSION,
+  });
+  res.send('hooray')
+  */
 })
 
 app.listen(port, () => {

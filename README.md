@@ -25,3 +25,7 @@ https://forum.ghost.org/t/updatecollisionerror-when-updating-post/13764/2
 
 
 queue edge cases/processing edge cases
+
+
+pnpm start daemonizes the node process
+pnpm run start does not

@@ -1,0 +1,12 @@
+curl --header "Content-Type: application/json" \
+  --request PUT \
+  --data '{"username":"xyz","password":"xyz"}' \
+  http://localhost:3000/replace
+
+
+curl --header "Content-Type: application/json" \
+  --request PUT \
+  --data '{"admin_api_key":"admin_api_key","new_name":""}' \
+  http://localhost:3000/replace
+
+
